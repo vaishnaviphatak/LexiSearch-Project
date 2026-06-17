@@ -1,25 +1,25 @@
-# 📚 Wordy – Your Friendly Word Companion
+#  Wordy – Your Friendly Word Companion
 
 Wordy is a modern web-based dictionary and vocabulary assistant that helps users explore words, discover meanings, check spellings, and receive intelligent suggestions using Trie-based search.
 
-## ✨ Features
+##  Features
 
-- 🔍 Instant word lookup
-- 🌳 Trie-based word search
-- ✏️ Spell-check suggestions
-- 📖 Word definitions and meanings
-- ⚡ Fast search performance
-- 🎨 Modern and responsive UI
-- 💡 Smart word recommendations
+- Instant word lookup
+- Trie-based word search
+- Spell-check suggestions
+- Word definitions and meanings
+- Fast search performance
+- Modern and responsive UI
+- Smart word recommendations
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - HTML5
 - CSS3
 - JavaScript
 - Trie Data Structure
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Clone the Repository
 
@@ -37,7 +37,7 @@ cd wordy
 
 Open `index.html` in your browser or use VS Code Live Server.
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 wordy/
@@ -49,7 +49,7 @@ wordy/
 ├── wordlist.js
 ```
 
-## 🌟 How It Works
+##  How It Works
 
 1. Enter a word in the search box.
 2. Wordy searches the Trie structure for matching entries.
@@ -59,14 +59,14 @@ wordy/
    - Suggests similar words.
 5. Users can also use spell-check and live lookup features.
 
-## 📊 Key Highlights
+##  Key Highlights
 
 - Indexed 688+ words
 - Trie structure with 3000+ nodes
 - Real-time search suggestions
 - User-friendly and responsive interface
 
-## 🎯 Future Improvements
+##  Future Improvements
 
 - Voice search support
 - Dark mode
@@ -75,7 +75,7 @@ wordy/
 - User accounts and favorites
 - API integration with dictionary services
 
-## 👩‍💻 Author
+##  Author
 
 **Vaishnavi Phatak**
 

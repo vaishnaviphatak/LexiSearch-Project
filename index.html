@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordy — Your Friendly Word Companion</title>
+  <meta name="description" content="Look up any English word with friendly definitions, examples, synonyms and pronunciations. Powered by smart Trie search and spell-check." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating blobs background -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+  <div class="blob blob-3" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <a class="logo" href="#" aria-label="Wordy Home">
+      <span class="logo-emoji" aria-hidden="true">📖</span>
+      <span class="logo-text">Wordy</span>
+    </a>
+    <nav class="header-nav" aria-label="Features">
+      <span class="pill">🌿 Trie Search</span>
+      <span class="pill">✏️ Spell-check</span>
+      <span class="pill">🌐 Live Lookup</span>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="main" id="main-content">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-badge">✨ Your friendly word companion</div>
+      <h1 class="hero-title" id="hero-heading">
+        What word are you<br/>
+        <em class="hero-em">curious about</em> today?
+      </h1>
+      <p class="hero-sub">
+        Type anything — even if you're not sure how to spell it. We've got smart suggestions,
+        instant definitions, examples &amp; more. 😊
+      </p>
+
+      <!-- Search -->
+      <div class="search-wrap" id="search-wrap">
+        <label for="search-input" class="sr-only">Search for a word</label>
+        <div class="search-box" id="search-box">
+          <span class="search-emoji" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="e.g. serendipity, eloquent, resilient…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search for a word"
+            aria-controls="suggestions-panel"
+            aria-autocomplete="list"
+          />
+          <button id="clear-btn" class="clear-btn" title="Clear" aria-label="Clear" style="display:none">✕</button>
+          <button id="search-btn" class="search-btn" aria-label="Look up word">
+            Look it up →
+          </button>
+        </div>
+
+        <!-- Suggestions -->
+        <div id="suggestions-panel" class="suggestions-panel" role="listbox" aria-label="Word suggestions"></div>
+      </div>
+
+      <!-- Quick word chips -->
+      <div class="quick-words" aria-label="Try these words">
+        <span class="quick-label">Try:</span>
+        <button class="quick-chip" data-word="serendipity">serendipity</button>
+        <button class="quick-chip" data-word="ephemeral">ephemeral</button>
+        <button class="quick-chip" data-word="resilient">resilient</button>
+        <button class="quick-chip" data-word="eloquent">eloquent</button>
+        <button class="quick-chip" data-word="nostalgia">nostalgia</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="result-area" id="result-area" aria-live="polite" aria-label="Search results"></section>
+
+    <!-- Stats row -->
+    <div class="stats-row" aria-label="Performance stats">
+      <div class="stat-card">
+        <span class="stat-icon">🌳</span>
+        <div>
+          <strong id="stat-words">—</strong>
+          <span>words indexed</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🔗</span>
+        <div>
+          <strong id="stat-nodes">—</strong>
+          <span>trie nodes</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⚡</span>
+        <div>
+          <strong id="stat-query">0 ms</strong>
+          <span>last lookup</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💬</span>
+        <div>
+          <strong id="stat-searches">0</strong>
+          <span>searches today</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <section class="hiw" aria-labelledby="hiw-heading">
+      <h2 class="hiw-title" id="hiw-heading">How the magic works ✨</h2>
+      <div class="hiw-cards">
+        <article class="hiw-card">
+          <div class="hiw-card-icon">🌳</div>
+          <h3>Trie Tree Search</h3>
+          <p>All words live in a <strong>Trie data structure</strong> — like a branching tree of letters. Every keystroke finds matches in milliseconds, no matter how many words there are.</p>
+        </article>
+        <article class="hiw-card">
+          <div class="hiw-card-icon">✏️</div>
+          <h3>Spell Correction</h3>
+          <p>Made a typo? The <strong>Levenshtein edit distance</strong> algorithm counts how many letter changes separate your input from a real word, then shows the closest matches.</p>
+        </article>
+        <article class="hiw-card">
+          <div class="hiw-card-icon">🌐</div>
+          <h3>Live Dictionary</h3>
+          <p>Definitions, examples, phonetics &amp; audio come from the <strong>Free Dictionary API</strong> in real time — like web scraping, but friendlier and faster.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Made with <span aria-label="love">💛</span> · Inspired by a 2015 Python word-lookup project using BeautifulSoup &amp; Trie · Powered by <a href="https://dictionaryapi.dev" target="_blank" rel="noopener">dictionaryapi.dev</a></p>
+  </footer>
+
+  <script src="trie.js"></script>
+  <script src="wordlist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
